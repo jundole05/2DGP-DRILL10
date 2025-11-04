@@ -6,6 +6,7 @@ import game_framework
 PIXEL_PER_METER_X = (146.0 / 1.5)
 PIXEL_PER_METER_Y = (118.0 / 1.5)
 
+
 # 새의 속도
 BIRD_RUN_SPEED_KMPH = 5.0
 BIRD_RUN_SPEED_MPM = (BIRD_RUN_SPEED_KMPH * 1000.0 / 60.0)
