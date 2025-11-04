@@ -21,7 +21,16 @@ class Ball:
         self.image.draw(self.x, self.y)
 
     def update(self):
-        self.x += self.velocity
+        # y 축 속도에 중력 가속도 적용
+        self.yv -= GRAVITY * game_framework.frame_time
+
+        # 위치 업데이트
+        self.x += self.xv * game_framework.frame_time * PIXEL_PER_METER
+        self.y += self.yv * game_framework.frame_time * PIXEL_PER_METER
+
+        # 지면 충돌 처리
+        if self.y < 60:
+            game_world.remove_object(self)
 
         if self.x < 25 or self.x > 1600 - 25:
             game_world.remove_object(self)
