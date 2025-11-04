@@ -2,6 +2,9 @@ from pico2d import *
 import game_world
 import game_framework
 
+PIXEL_PER_METER = (1.0 / 0.03)  # 1 pixel 3 cm
+GRAVITY = 9.8 # 중력 가속도 (m/s^2)
+
 class Ball:
     image = None
 
