@@ -132,7 +132,7 @@ class Run:
 
 class Boy:
     def __init__(self):
-
+        self.font = load_font('ENCR10B.TTF', 16)
         self.item = None
 
         self.x, self.y = 400, 90
