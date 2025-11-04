@@ -37,4 +37,20 @@ class Bird:
     def update(self):
         self.x += BIRD_RUN_SPEED_PPS_X * game_framework.frame_time * self.dir
         if(self.frameY == 0):
-            )
+            self.frameX = (self.frameX + BIRD_FRAMES_PER_ACTION_0 * BIRD_ACTION_PER_TIME * game_framework.frame_time) % 5
+            if(self.frameX > 4):
+                self.frameX = 0
+                self.frameY += 1
+        elif(self.frameY > 0):
+            self.frameX = (self.frameX + BIRD_FRAMES_PER_ACTION_1 * BIRD_ACTION_PER_TIME * game_framework.frame_time) % 6
+            if(self.frameX > 5):
+                self.frameX = 0
+                self.frameY += 1
+                if(self.frameY >= 3):
+                    self.frameY = 0
+                    self.frameX = 0
+
+        if(self.x >= 1600 - (PIXEL_PER_METER_X / 4)):
+            self.dir = -1
+        elif(self.x <= (PIXEL_PER_METER_X / 4)):
+            self.dir = 1
