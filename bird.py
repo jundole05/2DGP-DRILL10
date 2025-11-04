@@ -14,5 +14,8 @@ class Bird:
         self.frameY = 0
 
     def draw(self):
-
+        if(self.dir == 1):
+            self.image.clip_composite_draw(int(self.frameX) * int(100), self.frameY * int(100), int(100), int(100), 0, '', self.x, self.y, 50, 50)
+        elif(self.dir == -1):
+            self.image.clip_composite_draw(int(self.frameX) * int(100), self.frameY * int(100), int(100), int(100), 0, 'h', self.x, self.y, 50, 50)
     def update(self):
