@@ -7,6 +7,7 @@ import game_world
 
 import game_framework
 
+import random
 
 boy = None
 
