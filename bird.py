@@ -12,3 +12,7 @@ class Bird:
         self.dir = 1
         self.frameX = 0
         self.frameY = 0
+
+    def draw(self):
+
+    def update(self):
