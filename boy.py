@@ -67,7 +67,7 @@ class Idle:
 
 
     def do(self):
-        self.boy.frame = (self.boy.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 8
+        self.boy.frame = (self.boy.frame + FRAMES_PER_SECOND * game_framework.frame_time) % 8
         if get_time() - self.boy.wait_time > 3:
             self.boy.state_machine.handle_state_event(('TIMEOUT', None))
 
@@ -90,7 +90,7 @@ class Sleep:
         pass
 
     def do(self):
-        self.boy.frame = (self.boy.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 8
+        self.boy.frame = (self.boy.frame + FRAMES_PER_SECOND * game_framework.frame_time) % 8
 
 
     def handle_event(self, event):
@@ -119,7 +119,7 @@ class Run:
             self.boy.fire_ball()
 
     def do(self):
-        self.boy.frame = (self.boy.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 8
+        self.boy.frame = (self.boy.frame + FRAMES_PER_SECOND * game_framework.frame_time) % 8
         self.boy.x += self.boy.dir * RUN_SPEED_PPS * game_framework.frame_time
 
     def draw(self):
