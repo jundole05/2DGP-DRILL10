@@ -32,7 +32,7 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
-    for i in range(10)
+    for i in range(10):
         bird = Bird(x = random.randint(50, 1500), y = random.randint(300, 500))
         game_world.add_object(bird, 1)
 
