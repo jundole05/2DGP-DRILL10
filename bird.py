@@ -31,9 +31,9 @@ class Bird:
 
     def draw(self):
         if(self.dir == 1):
-            self.image.clip_composite_draw(int(self.frameX) * int(100), self.frameY * int(100), int(100), int(100), 0, '', self.x, self.y, 50, 50)
+            self.image.clip_composite_draw(int(self.frameX) * int(183.6), self.frameY * int(168.6), int(183.6), int(168.6), 0, '', self.x, self.y, PIXEL_PER_METER_X, PIXEL_PER_METER_Y)
         elif(self.dir == -1):
-            self.image.clip_composite_draw(int(self.frameX) * int(100), self.frameY * int(100), int(100), int(100), 0, 'h', self.x, self.y, 50, 50)
+            self.image.clip_composite_draw(int(self.frameX) * int(183.6), self.frameY * int(168.6), int(183.6), int(168.6), 0, 'h', self.x, self.y, PIXEL_PER_METER_X, PIXEL_PER_METER_Y)
     def update(self):
         self.x += BIRD_RUN_SPEED_PPS_X * game_framework.frame_time * self.dir
         if(self.frameY == 0):
