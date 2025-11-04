@@ -2,6 +2,16 @@ from pico2d import *
 import game_world
 import game_framework
 
+# 새들의 크기
+PIXEL_PER_METER_X = (146.0 / 1.5)
+PIXEL_PER_METER_Y = (118.0 / 1.5)
+
+# 새의 속도
+BIRD_RUN_SPEED_KMPH = 50.0
+BIRD_RUN_SPEED_MPM = (BIRD_RUN_SPEED_KMPH * 1000.0 / 60.0)
+BIRD_RUN_SPEED_MPS = (BIRD_RUN_SPEED_MPM / 60.0)
+BIRD_RUN_SPEED_PPS_X = (BIRD_RUN_SPEED_MPS * PIXEL_PER_METER_X)
+
 class Bird:
     image = None
 
