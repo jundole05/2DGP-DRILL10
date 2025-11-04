@@ -12,6 +12,12 @@ BIRD_RUN_SPEED_MPM = (BIRD_RUN_SPEED_KMPH * 1000.0 / 60.0)
 BIRD_RUN_SPEED_MPS = (BIRD_RUN_SPEED_MPM / 60.0)
 BIRD_RUN_SPEED_PPS_X = (BIRD_RUN_SPEED_MPS * PIXEL_PER_METER_X)
 
+# 날개짓 속도
+BIRD_TIME_PER_ACTION = 0.3
+BIRD_ACTION_PER_TIME = 1.0 / BIRD_TIME_PER_ACTION
+BIRD_FRAMES_PER_ACTION_0 = 5
+BIRD_FRAMES_PER_ACTION_1 = 6
+
 class Bird:
     image = None
 
@@ -29,3 +35,6 @@ class Bird:
         elif(self.dir == -1):
             self.image.clip_composite_draw(int(self.frameX) * int(100), self.frameY * int(100), int(100), int(100), 0, 'h', self.x, self.y, 50, 50)
     def update(self):
+        self.x += BIRD_RUN_SPEED_PPS_X * game_framework.frame_time * self.dir
+        if(self.frameY == 0):
+            )
